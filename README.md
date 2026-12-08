@@ -42,16 +42,26 @@ Kali Linux, SQLite, `sha256sum`, `file`, `strings`, `xxd`, `tshark`, Wireshark, 
 
 The original archive, PCAP, EVTX files, browser database, minidumps, downloaded payloads, ciphertext, decryption key, and full payment data are not included. Screenshots are selected supporting evidence; selected user and machine identifiers and cryptographic material have been redacted. See [Evidence-Manifest.md](Evidence-Manifest.md) for hashes recorded from the local working evidence set.
 
-## Publication status
+## Publication Status & Responsible Disclosure
 
-The case is based on an HTB Sherlock. HTB's [publication guidelines](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines) allow solution publication for retired content; public reporting on an active Sherlock is not permitted by those guidelines. The Sherlock was recently released and retirement has not been confirmed from an official HTB status page. Keep this as a local draft and verify official retirement before making the solution public.
+This case study is based on an HTB Sherlock challenge. According to [HTB's publication guidelines](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines), publishing challenge solutions is permitted only after the content has been officially retired.
 
-The CVE association is documented from the crash evidence and the [Google Chrome security release](https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_13.html), which lists CVE-2026-2441 as a use-after-free in CSS.
+As the retirement status of this Sherlock has not yet been officially confirmed, this investigation is maintained as a private draft and will not be publicly released until publication is permitted under HTB's guidelines.
 
-## Learning use
+## CVE Reference
 
-Readers can follow each report from artifact acquisition through query, observation, interpretation, and confidence statement. The workflow emphasizes validation and safe static analysis. It does not require running the malicious extension or payload.
+The vulnerability identification is based on the forensic evidence recovered during crash analysis and correlated with Google's official [Chrome Security Release – February 13, 2026](https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_13.html), which documents **CVE-2026-2441**, a use-after-free vulnerability in CSS.
 
----
+## Learning Objectives & Investigation Methodology
+
+This investigation demonstrates a structured DFIR workflow, covering evidence acquisition, artifact examination, technical analysis, event correlation, and evidence-based conclusions.
+
+Each finding is documented using the following approach:
+
+**Artifact → Observation → Analysis → Conclusion → Confidence Level**
+
+The investigation emphasizes evidence integrity, reproducibility, responsible handling of sensitive information, and safe static analysis.
+
+
 
 
