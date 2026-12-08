@@ -3,8 +3,7 @@
 > This is an evidence-led portfolio case study, not an answer dump. Sensitive payment data, the malware's embedded cryptographic key, raw evidence, and challenge flags are excluded.
 
 ## Case summary
-
-A crafted web page triggered a Chromium renderer access violation while the browser was advancing a CSS font-feature-values map iterator. The browser then visited a staged-download page. Sysmon and browser profile artifacts identify a downloaded extension archive, while the PCAP records an HTTP second-stage download and an encrypted WebSocket command channel. Static inspection of the extension shows broad permissions and an installed Native Messaging host. Authenticated decryption of a captured C2 response revealed a `payment_info` browser cookie; its value is redacted from this portfolio.
+A Chromium renderer access violation occurred while the browser was advancing a CSS font-feature-values map iterator. This crash was temporally associated with a visit to a crafted web page, although the available minidump alone does not establish the page as the direct cause. Subsequent browser history, Sysmon events, and network traffic document staged downloads, an extension with broad browser permissions, and an encrypted WebSocket command channel. Static analysis identified an installed Native Messaging host. Authenticated decryption of a captured C2 response revealed a `payment_info` browser cookie; its value is redacted from this portfolio.
 
 The evidence supports a multi-stage browser compromise and collection of browser data. It does **not** independently establish that a real bank transaction occurred or that a card issuer processed a charge.
 
@@ -34,6 +33,22 @@ The evidence supports a multi-stage browser compromise and collection of browser
 - Verifying message integrity and decrypting a captured C2 message without executing malware.
 - Writing findings with source, confidence, limitations, and privacy controls.
 
+## My Contributions
+
+I performed the technical examination and cross-artifact correlation documented in this case study.
+
+My work included:
+
+- Examining Chromium browser artifacts and reconstructing browsing activity using SQLite.
+- Investigating a Chromium minidump with WinDbg, including exception analysis, register inspection, disassembly, and call-stack reconstruction.
+- Analyzing Windows Sysmon events and correlating file and process activity.
+- Inspecting HTTP and WebSocket communications using Wireshark and tshark.
+- Performing static analysis of a browser extension and its Native Messaging components.
+- Implementing authenticated C2 message verification and decryption.
+- Reconstructing the incident timeline, documenting IOCs, and producing an evidence-based incident report.
+
+The analysis was conducted on supplied challenge artifacts. Original evidence and sensitive data are excluded from this repository.
+
 ## Tools
 
 Kali Linux, SQLite, `sha256sum`, `file`, `strings`, `xxd`, `tshark`, Wireshark, Python 3, Python `cryptography`, Windows Event Viewer/Sysmon, and WinDbg.
@@ -42,15 +57,13 @@ Kali Linux, SQLite, `sha256sum`, `file`, `strings`, `xxd`, `tshark`, Wireshark, 
 
 The original archive, PCAP, EVTX files, browser database, minidumps, downloaded payloads, ciphertext, decryption key, and full payment data are not included. Screenshots are selected supporting evidence; selected user and machine identifiers and cryptographic material have been redacted. See [Evidence-Manifest.md](Evidence-Manifest.md) for hashes recorded from the local working evidence set.
 
-## Publication Status & Responsible Disclosure
-
-This case study is based on an HTB Sherlock challenge. According to [HTB's publication guidelines](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines), publishing challenge solutions is permitted only after the content has been officially retired.
-
-As the retirement status of this Sherlock has not yet been officially confirmed, this investigation is maintained as a private draft and will not be publicly released until publication is permitted under HTB's guidelines.
+.
 
 ## CVE Reference
 
-The vulnerability identification is based on the forensic evidence recovered during crash analysis and correlated with Google's official [Chrome Security Release – February 13, 2026](https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_13.html), which documents **CVE-2026-2441**, a use-after-free vulnerability in CSS.
+The crash investigation identified a fault in Chromium's CSS font-feature-values map iteration path. This behavior was correlated with **CVE-2026-2441**, a CSS use-after-free vulnerability documented in Google's official [Chrome Security Release – February 13, 2026](https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_13.html).
+
+The CVE association is supported by the crash call stack, Chromium build information, and the referenced vulnerability documentation. However, the minidump alone does not establish the complete root cause or prove that the observed crash was directly triggered by exploitation of this vulnerability.
 
 ## Learning Objectives & Investigation Methodology
 
