@@ -1,0 +1,18 @@
+# Ignore raw case evidence, derived secrets, and local working data
+*.zip
+*.pcap
+*.evtx
+*.dmp
+*.tmp
+History
+History-journal
+Cookies
+Cookies-journal
+Login Data
+Task13-Ciphertext.txt
+*.key
+*.pem
+.env
+.env.*
+private/
+raw-evidence/

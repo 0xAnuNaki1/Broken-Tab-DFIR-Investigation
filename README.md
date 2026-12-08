@@ -1,0 +1,57 @@
+# Broken Tab — DFIR Case 
+
+> This is an evidence-led portfolio case study, not an answer dump. Sensitive payment data, the malware's embedded cryptographic key, raw evidence, and challenge flags are excluded.
+
+## Case summary
+
+A crafted web page triggered a Chromium renderer access violation while the browser was advancing a CSS font-feature-values map iterator. The browser then visited a staged-download page. Sysmon and browser profile artifacts identify a downloaded extension archive, while the PCAP records an HTTP second-stage download and an encrypted WebSocket command channel. Static inspection of the extension shows broad permissions and an installed Native Messaging host. Authenticated decryption of a captured C2 response revealed a `payment_info` browser cookie; its value is redacted from this portfolio.
+
+The evidence supports a multi-stage browser compromise and collection of browser data. It does **not** independently establish that a real bank transaction occurred or that a card issuer processed a charge.
+
+## Investigation reports
+
+- [Executive incident report](Incident-Report.md)
+- [Browser forensics](Evidence-Analysis/Browser-Forensics.md)
+- [Crash dump analysis](Evidence-Analysis/Crash-Dump-Analysis.md)
+- [Download analysis](Evidence-Analysis/Downloads-Analysis.md)
+- [Network forensics](Evidence-Analysis/Network-Forensics.md)
+- [Malware analysis](Evidence-Analysis/Malware-Analysis.md)
+- [Methodology and tools](Evidence-Analysis/Methodology-and-Tools.md)
+- [Detection opportunities](Evidence-Analysis/Detection-Opportunities.md)
+- [Correlated timeline](Timeline/Incident-Timeline.md)
+- [Indicators of compromise](IOCs/Indicators-of-Compromise.md)
+- [Evidence hash manifest](Evidence-Manifest.md)
+- [Screenshot catalog](Screenshots/README.md)
+
+## Skills demonstrated
+
+- Preserving browser artifacts and validating copies with SHA-256.
+- Querying Chromium SQLite history and interpreting Crashpad timestamps.
+- Using WinDbg exception context, registers, disassembly, symbols, and stack frames.
+- Correlating Sysmon file and process events with browser and PCAP evidence.
+- Identifying HTTP and WebSocket activity in Wireshark/tshark.
+- Statically reviewing a browser extension, its permissions, and Native Messaging setup.
+- Verifying message integrity and decrypting a captured C2 message without executing malware.
+- Writing findings with source, confidence, limitations, and privacy controls.
+
+## Tools
+
+Kali Linux, SQLite, `sha256sum`, `file`, `strings`, `xxd`, `tshark`, Wireshark, Python 3, Python `cryptography`, Windows Event Viewer/Sysmon, and WinDbg.
+
+## Evidence handling
+
+The original archive, PCAP, EVTX files, browser database, minidumps, downloaded payloads, ciphertext, decryption key, and full payment data are not included. Screenshots are selected supporting evidence; selected user and machine identifiers and cryptographic material have been redacted. See [Evidence-Manifest.md](Evidence-Manifest.md) for hashes recorded from the local working evidence set.
+
+## Publication status
+
+The case is based on an HTB Sherlock. HTB's [publication guidelines](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines) allow solution publication for retired content; public reporting on an active Sherlock is not permitted by those guidelines. The Sherlock was recently released and retirement has not been confirmed from an official HTB status page. Keep this as a local draft and verify official retirement before making the solution public.
+
+The CVE association is documented from the crash evidence and the [Google Chrome security release](https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop_13.html), which lists CVE-2026-2441 as a use-after-free in CSS.
+
+## Learning use
+
+Readers can follow each report from artifact acquisition through query, observation, interpretation, and confidence statement. The workflow emphasizes validation and safe static analysis. It does not require running the malicious extension or payload.
+
+---
+
+
