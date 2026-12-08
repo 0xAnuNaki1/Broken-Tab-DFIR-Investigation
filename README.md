@@ -57,7 +57,6 @@ Kali Linux, SQLite, `sha256sum`, `file`, `strings`, `xxd`, `tshark`, Wireshark, 
 
 The original archive, PCAP, EVTX files, browser database, minidumps, downloaded payloads, ciphertext, decryption key, and full payment data are not included. Screenshots are selected supporting evidence; selected user and machine identifiers and cryptographic material have been redacted. See [Evidence-Manifest.md](Evidence-Manifest.md) for hashes recorded from the local working evidence set.
 
-.
 
 ## CVE Reference
 
